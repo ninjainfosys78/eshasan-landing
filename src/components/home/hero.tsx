@@ -53,7 +53,7 @@ export default function Hero() {
               size="cta"
               className="!rounded-none bg-[#003893]! border-[#003893]! text-white! md:h-12 md:text-[17px]! xl:h-[54px] xl:text-[18px]! cursor-pointer"
               onClick={() => {
-                window.location.href = "/#";
+                window.location.href = "/contact";
               }}
             >
               {t.requestDemo}
@@ -64,7 +64,7 @@ export default function Hero() {
               variant="outline"
               className="!rounded-none bg-transparent! border-[#003893]! text-[#003893]! md:h-12 md:text-[17px]! xl:h-[54px] xl:text-[18px]! cursor-pointer"
               onClick={() => {
-                window.location.href = "/#";
+                window.location.href = "/products";
               }}
             >
               {t.seeModules}

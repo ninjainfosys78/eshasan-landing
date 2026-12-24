@@ -43,15 +43,15 @@ export default function KeySolutions() {
   return (
     <section aria-label="Key solution categories" className="py-12 bg-white">
       <div className="max-w-[1400px] mx-auto px-4 md:px-3 sm:px-2">
-        <h1 className="text-center text-[28px] font-bold text-black mb-10">
+        <h2 className="text-center text-[28px] font-bold text-black mb-10">
           {t.heading}
-        </h1>
+        </h2>
 
         <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {ITEMS.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <Card key={idx} className="h-full border-gray-200 shadow-none hover:shadow-md transition-shadow">
+              <Card key={idx} className="h-full border-gray-200 transition-shadow">
                 <CardHeader className="px-6 pt-6 pb-2">
                   <div className="flex flex-col items-start text-left gap-3">
                     <Icon className="h-6 w-6 text-black" strokeWidth={1.5} />

@@ -41,7 +41,7 @@ export default function FeaturedResources() {
           {RESOURCES.map((item) => {
             const Icon = item.icon;
             return (
-              <Card key={item.title} className="border-[#e1e5ee] shadow-none hover:shadow transition-all flex flex-col">
+              <Card key={item.title} className="border-[#e1e5ee] transition-all flex flex-col">
                 <CardHeader className="flex flex-col items-start gap-4 pb-4">
                   <Icon className="h-6 w-6 text-slate-700" />
                   <CardTitle className="text-[16px] text-[#072235] leading-tight text-left min-h-[48px] line-clamp-2">

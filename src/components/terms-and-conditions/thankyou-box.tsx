@@ -16,7 +16,7 @@ export default function ThankYouBox() {
 
   return (
     <section className="bg-white flex justify-center items-center py-8" aria-labelledby="terms-acceptance">
-      <Card className="bg-[#E8F0FF] p-12 rounded-none text-center shadow-none max-w-2xl w-full">
+      <Card className="bg-[#E8F0FF] p-12 rounded-none text-center max-w-2xl w-full">
         <div className="flex justify-center mb-6">
           <div className="w-16 h-16 rounded-full border-2 border-slate-800 flex items-center justify-center">
             <Check className="w-8 h-8 text-slate-800" aria-hidden="true" />

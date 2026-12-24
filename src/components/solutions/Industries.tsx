@@ -13,6 +13,7 @@ export default function Industries() {
 
   const INDUSTRIES = [
     {
+      id: "localGovernments",
       title: t.localGovernments.title,
       desc: t.localGovernments.desc,
       icon: (
@@ -23,6 +24,7 @@ export default function Industries() {
       ),
     },
     {
+      id: "ngos",
       title: t.ngos.title,
       desc: t.ngos.desc,
       icon: (
@@ -34,6 +36,7 @@ export default function Industries() {
       ),
     },
     {
+      id: "federalAgencies",
       title: t.federalAgencies.title,
       desc: t.federalAgencies.desc,
       icon: (
@@ -46,6 +49,7 @@ export default function Industries() {
       ),
     },
     {
+      id: "privateInstitutions",
       title: t.privateInstitutions.title,
       desc: t.privateInstitutions.desc,
       icon: (
@@ -71,7 +75,7 @@ export default function Industries() {
 
         <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {INDUSTRIES.map((industry, idx) => (
-            <Card key={idx} className="h-full border-gray-200 bg-white">
+            <Card key={idx} id={industry.id} className="scroll-mt-32 h-full border-gray-200 bg-white">
               <CardHeader className="px-6 pt-6">
                 <div className="flex flex-col items-center text-center gap-3">
                   <div className="flex-none rounded p-2 bg-transparent">

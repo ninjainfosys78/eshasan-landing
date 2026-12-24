@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { useLanguageStore } from "@/store/Language-store";
 import { contactTranslations } from "@/i18n/contact-translation";
+import { track } from "@/lib/analytics";
 
 const LEAD_CAPTURE_URL =
   "https://crm.ninjainfosys.com/api/v1/LeadCapture/4f8f1b316323e836e595c49c42337b29";
@@ -135,6 +136,7 @@ export default function ContactForm() {
           message: "",
         });
         setShowModal(true);
+        track("generate_lead", { inquiry_type: inquiryLabel });
       } else {
         let errorMessage = t.errors.submitFailed;
 
@@ -189,98 +191,104 @@ export default function ContactForm() {
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Full Name */}
         <div>
-          <label className="block text-xs font-normal text-gray-600 mb-2">
+          <label htmlFor="cf-fullName" className="block text-xs font-normal text-gray-600 mb-2">
             {t.fields.fullName.label}
           </label>
           <input
             type="text"
+            id="cf-fullName"
             name="fullName"
             placeholder={t.fields.fullName.placeholder}
             value={formData.fullName}
             onChange={handleChange}
             disabled={isSubmitting}
-            className="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-none text-sm text-gray-900 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-none text-sm text-gray-900 focus:outline-none focus:outline-2 focus:outline-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
             required
           />
         </div>
 
         {/* Organization */}
         <div>
-          <label className="block text-xs font-normal text-gray-600 mb-2">
+          <label htmlFor="cf-organization" className="block text-xs font-normal text-gray-600 mb-2">
             {t.fields.organization.label}
           </label>
           <input
             type="text"
+            id="cf-organization"
             name="organization"
             placeholder={t.fields.organization.placeholder}
             value={formData.organization}
             onChange={handleChange}
             disabled={isSubmitting}
-            className="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-none text-sm text-gray-900 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-none text-sm text-gray-900 focus:outline-none focus:outline-2 focus:outline-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
             required
           />
         </div>
 
         {/* Email */}
         <div>
-          <label className="block text-xs font-normal text-gray-600 mb-2">
+          <label htmlFor="cf-email" className="block text-xs font-normal text-gray-600 mb-2">
             {t.fields.email.label}
           </label>
           <input
             type="email"
+            id="cf-email"
             name="email"
             placeholder={t.fields.email.placeholder}
             value={formData.email}
             onChange={handleChange}
             disabled={isSubmitting}
-            className="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-none text-sm text-gray-900 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-none text-sm text-gray-900 focus:outline-none focus:outline-2 focus:outline-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
             required
           />
         </div>
 
         {/* Phone Number */}
         <div>
-          <label className="block text-xs font-normal text-gray-600 mb-2">
+          <label htmlFor="cf-phone" className="block text-xs font-normal text-gray-600 mb-2">
             {t.fields.phone.label}
           </label>
           <input
             type="tel"
+            id="cf-phone"
             name="phone"
             placeholder={t.fields.phone.placeholder}
             value={formData.phone}
             onChange={handleChange}
             disabled={isSubmitting}
-            className="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-none text-sm text-gray-900 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-none text-sm text-gray-900 focus:outline-none focus:outline-2 focus:outline-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
           />
         </div>
 
         {/* Phone Number Optional */}
         <div>
-          <label className="block text-xs font-normal text-gray-600 mb-2">
+          <label htmlFor="cf-phoneOptional" className="block text-xs font-normal text-gray-600 mb-2">
             {t.fields.phoneOptional.label}
           </label>
           <input
             type="tel"
+            id="cf-phoneOptional"
             name="phoneOptional"
             placeholder={t.fields.phoneOptional.placeholder}
             value={formData.phoneOptional}
             onChange={handleChange}
             disabled={isSubmitting}
-            className="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-none text-sm text-gray-900 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-none text-sm text-gray-900 focus:outline-none focus:outline-2 focus:outline-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
           />
         </div>
 
         {/* Inquiry Types */}
         <div>
-          <label className="block text-xs font-normal text-gray-600 mb-2">
+          <label htmlFor="cf-inquiryType" className="block text-xs font-normal text-gray-600 mb-2">
             {t.fields.inquiryType.label}
           </label>
           <select
+            id="cf-inquiryType"
             name="inquiryType"
             value={formData.inquiryType}
             onChange={handleChange}
             disabled={isSubmitting}
-            className="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-none text-sm text-gray-900 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-none text-sm text-gray-900 focus:outline-none focus:outline-2 focus:outline-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
             required
           >
             <option value="">{t.fields.inquiryType.placeholder}</option>
@@ -294,17 +302,18 @@ export default function ContactForm() {
 
         {/* Message */}
         <div>
-          <label className="block text-xs font-normal text-gray-600 mb-2">
+          <label htmlFor="cf-message" className="block text-xs font-normal text-gray-600 mb-2">
             {t.fields.message.label}
           </label>
           <textarea
+            id="cf-message"
             name="message"
             placeholder={t.fields.message.placeholder}
             value={formData.message}
             onChange={handleChange}
             rows={4}
             disabled={isSubmitting}
-            className="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-none text-sm text-gray-900 resize-none focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-none text-sm text-gray-900 resize-none focus:outline-none focus:outline-2 focus:outline-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
             required
           />
         </div>
@@ -354,7 +363,7 @@ export default function ContactForm() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-[90%] max-w-md bg-white text-gray-900 p-6 sm:p-8 rounded-none shadow-none">
+          <div className="w-[90%] max-w-md bg-white text-gray-900 p-6 sm:p-8 rounded-none">
             <h2 className="text-xl font-semibold mb-2">{t.modal.title}</h2>
             <p className="text-sm text-gray-600 mb-6">
               {t.modal.message}

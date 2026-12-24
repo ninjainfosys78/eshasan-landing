@@ -20,7 +20,7 @@ export default function PlatformHighlights() {
         </div>
 
         <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-          <Card className="border-gray-300 bg-transparent shadow-none hover:shadow-none">
+          <Card className="border-gray-300 bg-transparent">
             <CardHeader className="flex flex-col items-center gap-3 pb-2 text-center px-6 pt-6">
               <Layers className="h-6 w-6 text-black" strokeWidth={1.5} aria-hidden="true" />
               <CardTitle className="text-[16px] font-semibold text-[#072235]">{t.scalable.title}</CardTitle>
@@ -30,7 +30,7 @@ export default function PlatformHighlights() {
             </CardContent>
           </Card>
 
-          <Card className="border-gray-300 bg-transparent shadow-none hover:shadow-none">
+          <Card className="border-gray-300 bg-transparent">
             <CardHeader className="flex flex-col items-center gap-3 pb-2 text-center px-6 pt-6">
               <Lock className="h-6 w-6 text-black" strokeWidth={1.5} aria-hidden="true" />
               <CardTitle className="text-[16px] font-semibold text-[#072235]">
@@ -42,7 +42,7 @@ export default function PlatformHighlights() {
             </CardContent>
           </Card>
 
-          <Card className="border-gray-300 bg-transparent shadow-none hover:shadow-none">
+          <Card className="border-gray-300 bg-transparent">
             <CardHeader className="flex flex-col items-center gap-3 pb-2 text-center px-6 pt-6">
               <PanelsTopLeft className="h-6 w-6 text-black" strokeWidth={1.5} aria-hidden="true" />
               <CardTitle className="text-[16px] font-semibold text-[#072235]">
@@ -54,7 +54,7 @@ export default function PlatformHighlights() {
             </CardContent>
           </Card>
 
-          <Card className="border-gray-300 bg-transparent shadow-none hover:shadow-none">
+          <Card className="border-gray-300 bg-transparent">
             <CardHeader className="flex flex-col items-center gap-3 pb-2 text-center px-6 pt-6">
               <Activity className="h-6 w-6 text-black" strokeWidth={1.5} aria-hidden="true" />
               <CardTitle className="text-[16px] font-semibold text-[#072235]">

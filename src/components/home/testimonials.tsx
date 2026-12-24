@@ -87,7 +87,7 @@ export default function Testimonials() {
   return (
     <section
       aria-label="Prove impact at scale"
-      className="relative w-full overflow-hidden bg-gradient-to-br from-[#0F172B] via-[#1C388C] to-[#0F172B] text-white font-['IBM_Plex_Sans',system-ui,-apple-system,'Segoe_UI',Roboto,sans-serif] py-12 sm:py-14 md:py-16"
+      className="relative w-full overflow-hidden bg-[#0F2A63] text-white font-['IBM_Plex_Sans',system-ui,-apple-system,'Segoe_UI',Roboto,sans-serif] py-12 sm:py-14 md:py-16"
     >
       <div
         ref={overlayRef}
@@ -127,15 +127,11 @@ export default function Testimonials() {
 
         <div className="relative mx-auto w-full max-w-[900px] max-[700px]:mb-4">
           <div
-            className="relative rounded-none border-[1.5px] border-white/[0.12] bg-white/[0.04] shadow-[inset_0_1px_2px_rgba(255,255,255,0.08),0_10px_40px_rgba(0,0,0,0.3)] px-5 py-6 sm:px-6 md:px-8"
-            style={{
-              backdropFilter: "blur(2px)",
-              WebkitBackdropFilter: "blur(2px)",
-            }}
+            className="relative rounded-none border-[1.5px] border-white/[0.12] bg-white/[0.04] px-5 py-6 sm:px-6 md:px-8"
           >
             <div className="flex w-full items-start gap-5">
               <div className="flex-shrink-0 pt-1">
-                <div className="h-14 w-14 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 shadow-lg" />
+                <div className="h-14 w-14 rounded-full bg-[#3B5AD6]" />
               </div>
 
               <div className="flex min-h-0 flex-1 flex-col">

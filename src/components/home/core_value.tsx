@@ -57,7 +57,7 @@ export default function CoreValue() {
           {CORE_VALUES.map((item) => {
             const Icon = item.icon;
             return (
-              <Card key={item.title} className="border-[#b0c1de] bg-[#E6EBF4] shadow-none hover:shadow transition-all flex flex-col p-6">
+              <Card key={item.title} className="border-[#b0c1de] bg-[#E6EBF4] transition-all flex flex-col p-6">
                 <CardHeader className="flex flex-col items-start gap-3 pb-3 p-0">
                   <Icon className="h-7 w-7 text-black" />
                   <CardTitle className="text-[20px] font-bold text-[#072235]">

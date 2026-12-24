@@ -42,7 +42,7 @@ export default function KeyBenefits() {
           {BENEFITS.map((benefit, idx) => {
             const Icon = benefit.icon;
             return (
-              <Card key={idx} className="h-full border-gray-200 bg-white shadow-none hover:shadow-md transition-shadow">
+              <Card key={idx} className="h-full border-gray-200 bg-white transition-shadow">
                 <CardHeader className="px-6 pt-6 pb-2">
                   <div className="flex flex-col items-center text-center gap-3">
                     <Icon className="h-8 w-8 text-black" strokeWidth={1.5} />

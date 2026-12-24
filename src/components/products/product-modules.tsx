@@ -16,31 +16,37 @@ export default function ProductModules() {
 
   const modules = [
     {
+      id: "governance",
       icon: Settings,
       title: t.governance.title,
       desc: t.governance.desc,
     },
     {
+      id: "finance",
       icon: Wallet,
       title: t.finance.title,
       desc: t.finance.desc,
     },
     {
+      id: "analytics",
       icon: BarChart3,
       title: t.analytics.title,
       desc: t.analytics.desc,
     },
     {
+      id: "citizen",
       icon: Users,
       title: t.citizen.title,
       desc: t.citizen.desc,
     },
     {
+      id: "security",
       icon: Shield,
       title: t.security.title,
       desc: t.security.desc,
     },
     {
+      id: "infrastructure",
       icon: Building2,
       title: t.infrastructure.title,
       desc: t.infrastructure.desc,
@@ -63,7 +69,7 @@ export default function ProductModules() {
           {modules.map((module, idx) => {
             const Icon = module.icon;
             return (
-              <Card key={idx} className="shadow-none hover:shadow-none transition-shadow border-gray-200">
+              <Card key={idx} id={module.id} className="scroll-mt-32 transition-shadow border-gray-200">
                 <CardHeader className="px-6 pt-6 pb-2">
                   <div className="flex flex-col items-start text-left gap-3">
                     <Icon className="h-6 w-6 text-black" strokeWidth={1.5} />

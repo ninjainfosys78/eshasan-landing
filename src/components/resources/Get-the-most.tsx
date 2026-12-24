@@ -40,7 +40,7 @@ export default function GetTheMost() {
           {ITEMS.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <Card key={idx} className="border-[#b0c1de] bg-white flex flex-col text-center shadow-none hover:shadow transition-all px-6 py-6">
+              <Card key={idx} className="border-[#b0c1de] bg-white flex flex-col text-center transition-all px-6 py-6">
                 <CardHeader className="flex flex-col items-center gap-3 pb-2">
                   <Icon className="h-6 w-6 text-[#072235]" />
                   <CardTitle className="mt-0 text-[15px] sm:text-[16px] text-[#072235]">

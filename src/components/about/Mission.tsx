@@ -121,7 +121,7 @@ export default function Mission() {
         {/* Mission/Vision content */}
         <div className="grid gap-6 sm:grid-cols-2">
           {/* Mission card */}
-          <Card className="border-[#B0C1DE] bg-white rounded-none shadow-sm">
+          <Card className="border-[#B0C1DE] bg-white rounded-none">
             <CardContent className="p-6">
               <div className="flex items-start gap-4">
                 <div className="flex-none w-10 h-10 flex items-center justify-center -mt-1" aria-hidden>
@@ -142,7 +142,7 @@ export default function Mission() {
           </Card>
 
           {/* Vision card */}
-          <Card className="border-[#B0C1DE] bg-white rounded-none shadow-sm">
+          <Card className="border-[#B0C1DE] bg-white rounded-none">
             <CardContent className="p-6">
               <div className="flex items-start gap-4">
                 <div className="flex-none w-10 h-10 flex items-center justify-center -mt-1" aria-hidden>
