@@ -10,10 +10,12 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.astro
+.cms-posts.json
 *.local
 
 
-pages
+/pages
 
 # Editor directories and files
 .vscode/*
