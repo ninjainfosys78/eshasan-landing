@@ -1,0 +1,54 @@
+---
+// The site's layout: the kit's Base with its header and footer.
+import KitBase from '@ninjainfosys/site-kit/layouts/Base.astro';
+import SiteFooter from '../components/layout/SiteFooter';
+const props = Astro.props;
+// Set these at build time to turn on Search Console verification and Analytics.
+const verification = import.meta.env.PUBLIC_GSC_VERIFICATION;
+const ga = import.meta.env.PUBLIC_GA_ID;
+---
+<KitBase {...props}>
+  {/* The original site footer, in place of the kit's. */}
+  <SiteFooter slot="footer" client:load />
+  <Fragment slot="head">
+    {verification && <meta name="google-site-verification" content={verification} />}
+    {ga && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`}></script>}
+    {ga && <script is:inline define:vars={{ ga }}>window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', ga);</script>}
+    <slot name="head" />
+  </Fragment>
+  <slot />
+</KitBase>
+
+<script>
+  import { translations } from '../i18n/translations';
+  import { useLanguageStore } from '../store/Language-store';
+  const links = document.querySelectorAll<HTMLAnchorElement>('a[href="#language"]');
+  const paint = () => links.forEach((a) => (a.textContent = useLanguageStore.getState().language === 'ne' ? 'English' : 'नेपाली'));
+  // Articles are written in one language each, so there is nothing to switch there.
+  if (location.pathname.startsWith('/blog')) links.forEach((a) => a.remove());
+  // Article breadcrumbs point at the old blog listing; send them to Insights.
+  document.querySelectorAll<HTMLAnchorElement>('a[href="/blog"], a[href^="/blog/tag/"]').forEach((a) => (a.href = '/resources#insights'));
+  links.forEach((a) =>
+    a.addEventListener('click', (event) => {
+      event.preventDefault();
+      const { language, setLanguage } = useLanguageStore.getState();
+      setLanguage(language === 'ne' ? 'en' : 'ne');
+    }),
+  );
+  // The strip's tagline and Contact link follow the language, from the footer's own wording.
+  const paintStrip = () => {
+    const footer = translations[useLanguageStore.getState().language].footer;
+    const lead = document.querySelector('.utility .u-call');
+    const contact = document.querySelector('.utility .u-links a[href="/contact"]');
+    if (lead) lead.textContent = footer.brandDescription;
+    // Name the strip so screen readers can find what is in it.
+    const strip = document.querySelector('.utility');
+    strip?.setAttribute('role', 'region');
+    strip?.setAttribute('aria-label', footer.company.contact);
+    if (contact) contact.textContent = footer.company.contact;
+  };
+  useLanguageStore.subscribe(paint);
+  useLanguageStore.subscribe(paintStrip);
+  paint();
+  paintStrip();
+</script>

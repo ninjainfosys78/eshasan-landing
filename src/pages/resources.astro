@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { coverFor, posts } from '@ninjainfosys/site-kit/lib/posts';
+import ResourcesView from '../views/ResourcesView';
+import ResourcesEnd from '../views/ResourcesEnd';
+const latest = (await posts()).map((p) => ({
+  url: `/blog/${p.id}`,
+  title: p.data.title,
+  date: p.data.date.toISOString(),
+  image: p.data.cover?.src ?? coverFor(p),
+}));
+---
+<Base title="Resources and Insights on Digital Governance" description="Articles and resources on digital governance, municipal software and public service delivery." path="/resources">
+  <ResourcesView client:load />
+  <ResourcesEnd client:load posts={latest} />
+</Base>
