@@ -1,0 +1,21 @@
+/* eShasan colours and fonts, in the names site-kit's components expect. */
+:root {
+  --canvas: #FFFFFF; --surface: #F6F8FC; --subtle: #E6EBF4; --line: #E1E5EE;
+  --ink: #072235; --ink-muted: #4B5563;
+  --brand: #003893; --brand-hover: #002F7A; --on-brand: #FFFFFF; --link: #003893;
+  --lime: #003893; --on-lime: #FFFFFF; --mark: var(--brand);
+  --stage: #003893; --stage-ink: #FFFFFF; --stage-muted: #C7DBFF; --stage-line: #547AB7;
+  --error: #B3261E; --warn-bg: #FFF1CC; --warn-ink: #5C3A00;
+
+  --font-sans: 'IBM Plex Sans', 'Inter Fallback', system-ui, sans-serif;
+  --font-display: 'Source Serif 4 Variable', 'Serif Fallback', serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-serif: 'Source Serif 4 Variable', Georgia, serif;
+
+  --radius-control: 0px; --radius-panel: 0px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px; --space-10: 128px;
+  --max-width: 1200px; --measure: 680px; --gutter: 16px;
+  --ease: cubic-bezier(0.2, 0, 0, 1); --fast: 150ms; --slow: 250ms;
+}
+@media (min-width: 768px) { :root { --gutter: 32px; } }

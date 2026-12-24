@@ -1,18 +1,17 @@
-/* Fonts now loaded via HTML - removed from CSS */
-@import "tailwindcss";
+@import "tailwindcss" source("../");
 @import "tw-animate-css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource-variable/source-serif-4/wght.css";
+@import "./tokens.css";
+/* Layered so Tailwind utilities in the page components still win. */
+@import "@ninjainfosys/site-kit/styles/base.css" layer(base);
+@import "@ninjainfosys/site-kit/styles/motion.css";
 
+@layer base {
 :root {
-  font-family: "IBM Plex Sans", sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #ffffff;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -47,29 +46,12 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
 
-a:hover {
-  color: #535bf2;
-}
-
-body {
-  margin: 0;
-  width: 100%;
-  overflow-x: hidden;
-  min-width: 320px;
-  min-height: 100vh;
-  font-family: "IBM Plex Sans", sans-serif;
-}
 
   h1,
   h2,
   h3 {
-    font-family: 'Source Serif 4', serif;
+    font-family: 'Source Serif 4 Variable', serif;
   }
 
 /* Remove global hover/focus visuals for buttons to avoid unwanted outlines
@@ -85,18 +67,6 @@ button:focus-visible {
   box-shadow: none;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
-}
 
 :root[data-theme="inline"] {
   --radius-sm: calc(var(--radius) - 4px);
@@ -169,19 +139,25 @@ button:focus-visible {
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 }
-
-@layer base {
-  *, *::before, *::after {
-    box-sizing: border-box;
-  }
-  * {
-    border-color: var(--color-border);
-    outline: 4px auto var(--color-ring);
-  }
-  body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-  }
 }
 
-
+.site-header .bar .logo img { width: auto; height: 36px; }
+.share a, .site-footer a { text-underline-offset: 0.18em; }
+/* Masthead after epahichan.com: name as the logo, rounded button. */
+.site-header .bar .logo { display: flex; align-items: center; gap: var(--space-3); text-decoration: none; }
+.site-header .bar .logo .logo-mark { display: none; }
+.site-header .bar .logo .logo-name { font: 700 24px/1 var(--font-sans); color: var(--brand); }
+.site-header .actions .btn { border-radius: 8px; }
+/* Only what the original header had: no slogan in the strip, no extra button in the phone menu. */
+@media (max-width: 599px) { .utility.utility .u-row { font-size: 12px; text-align: center; padding-block: 4px; } }
+.site-header.site-header .mobile-actions .btn-secondary { display: none; }
+.site-header.site-header .mobile-actions { grid-template-columns: 1fr; }
+/* The primary button on the blue CTA band was blue on blue. */
+.cta.on-stage .btn-light { background: var(--on-brand); color: var(--brand); border: 1px solid var(--on-brand); }
+/* Original footer: keep its own type and spacing over the kit's text defaults. */
+footer.sf h2 { font: 600 14px/1.4 var(--font-sans); color: inherit; margin: 0 0 8px; letter-spacing: 0; }
+footer.sf p { margin-top: 0; }
+/* Same stage colour as the top strip and hero; edges line up with the page. */
+body footer.sf.sf { background: var(--stage); padding: var(--space-8) var(--gutter) var(--space-5); }
+body footer.sf.sf > div { max-width: calc(var(--max-width) - 2 * var(--gutter)); }
+footer.sf nav p, footer.sf nav a { margin: 0 0 8px; }
