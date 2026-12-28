@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, Facebook, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
+import { Clock, Facebook, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
 import ContactForm from "@/components/contact/contact-form";
 import { contactTranslations } from "@/i18n/contact-translation";
 import { useLanguageStore } from "@/store/Language-store";
@@ -47,9 +47,9 @@ export default function ContactView() {
                       <p>
                         {href?.startsWith("tel:") ? (
                           <a href={href}>
-                            {/* Each number stays on one line. */}
-                            {value.split(", ").map((n, i, all) => (
-                              <span key={n}><span className="ct-num">{n}{i < all.length - 1 ? "," : ""}</span>{" "}</span>
+                            {/* One number per line. */}
+                            {value.split(", ").map((n) => (
+                              <span key={n} className="ct-num">{n}</span>
                             ))}
                           </a>
                         ) : href ? <a href={href}>{value}</a> : value}
@@ -64,15 +64,6 @@ export default function ContactView() {
                 <a href="https://www.facebook.com/infosysninja" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Facebook size={20} /></a>
                 <a href="https://www.linkedin.com/company/ninja-infosys-official/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={20} /></a>
                 <a href="#" aria-label="YouTube"><Youtube size={20} /></a>
-              </div>
-
-              <div className="ct-call">
-                <h2>{t.callToAction.title}</h2>
-                <p>{t.callToAction.description}</p>
-                <button type="button">
-                  <span>{t.callToAction.button}</span>
-                  <ArrowRight size={18} aria-hidden="true" />
-                </button>
               </div>
             </div>
           </div>

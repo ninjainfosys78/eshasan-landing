@@ -26,11 +26,6 @@ export const contactTranslations = {
     social: {
       title: 'Connect with Us',
     },
-    callToAction: {
-      title: 'Need immediate assistance?',
-      description: 'Schedule a call with our team to discuss your governance needs.',
-      button: 'Schedule a call',
-    },
     form: {
       title: 'Contact us',
       fields: {
@@ -113,11 +108,6 @@ export const contactTranslations = {
     },
     social: {
       title: 'हामीसँग जडान हुनुहोस्',
-    },
-    callToAction: {
-      title: 'तुरुन्त सहायता चाहिन्छ?',
-      description: 'तपाईंको शासन आवश्यकताहरू छलफल गर्न हाम्रो टोलीसँग कल तालिका बनाउनुहोस्।',
-      button: 'कल तालिका बनाउनुहोस्',
     },
     form: {
       title: 'हामीलाई सम्पर्क गर्नुहोस्',

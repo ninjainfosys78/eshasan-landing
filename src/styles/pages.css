@@ -183,12 +183,12 @@
 .arch { position: absolute; bottom: calc(100% - 1px); left: 0; width: 100%; height: clamp(72px, 11vw, 170px); fill: var(--subtle); }
 .arch-body > .lp-wrap { position: relative; top: calc(-1 * clamp(40px, 5vw, 72px)); margin-bottom: calc(-1 * clamp(40px, 5vw, 72px)); }
 .ct-card { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-5); }
-.ct-form, .ct-info { border-radius: var(--radius-panel); padding: var(--space-7) var(--space-6); }
+.ct-form, .ct-info { border-radius: var(--radius-panel); padding: var(--space-6); }
 .ct-form { background: var(--canvas); border: 1px solid var(--rule); }
-.ct-form form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+.ct-form form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 .ct-form form > * { margin: 0 !important; min-width: 0; }
 .ct-form form > :nth-child(n+7) { grid-column: 1 / -1; }
-.lp .ct-form h2 { font-size: 1.5rem; margin-bottom: var(--space-6); }
+.lp .ct-form h2 { font-size: 1.5rem; margin-bottom: var(--space-5); }
 .lp .ct-form label { font-size: 0.875rem; font-weight: 600; color: var(--ink); }
 .lp .ct-form :is(input, select, textarea) { min-height: 48px; font-size: 1rem; border-radius: var(--radius-panel); border-color: var(--rule); }
 .lp .ct-form :is(input, select, textarea):focus { border-color: var(--brand); outline: 2px solid var(--brand); outline-offset: 0; }
@@ -201,23 +201,17 @@
 .lp .ct-info li h3 { font: 600 0.95rem/1.4 var(--font-sans); margin-bottom: 2px; }
 .ct-info li p { color: var(--stage-muted); }
 .lp .ct-info a { color: var(--stage-muted); }
-.lp .ct-info .ct-social-title { font: 600 0.95rem/1.4 var(--font-sans); padding-top: var(--space-5); border-top: 1px solid var(--stage-line); }
+.lp .ct-info .ct-social-title { margin-top: auto; font: 600 0.95rem/1.4 var(--font-sans); padding-top: var(--space-5); border-top: 1px solid var(--stage-line); }
 .ct-social { display: flex; gap: var(--space-3); margin-top: var(--space-4); }
 .lp .ct-social a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--stage-line); border-radius: var(--radius-panel); color: var(--stage-ink); }
 .lp .ct-social a:hover { background: var(--on-brand); color: var(--brand); }
-.ct-call { margin-top: auto; padding: var(--space-5); border: 1px solid var(--stage-line); border-radius: var(--radius-panel); }
-.lp .ct-social + .ct-call { margin-top: auto; }
-.ct-social { margin-bottom: var(--space-6); }
-.lp .ct-call h2 { font: 600 1.05rem/1.4 var(--font-sans); margin-bottom: var(--space-2); }
-.ct-call p { color: var(--stage-muted); margin-bottom: var(--space-4); }
-.lp .ct-call button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 48px; padding-inline: var(--space-4); border: 0; border-radius: var(--radius-panel); background: var(--on-brand); color: var(--brand); font-weight: 600; cursor: pointer; }
-.ct-num { white-space: nowrap; }
+.ct-num { display: block; white-space: nowrap; }
 @media (max-width: 899px) {
   .ct-card { grid-template-columns: minmax(0, 1fr); }
   .ct-form, .ct-info { padding: var(--space-6) var(--space-5); }
 }
 @media (max-width: 599px) { .ct-form form { grid-template-columns: minmax(0, 1fr); } }
-@media (min-width: 900px) { .lp .ct-form textarea { min-height: 244px; } }
+@media (min-width: 900px) { .lp .ct-form textarea { min-height: 112px; } }
 @media (max-width: 899px) {
   .lp .re-covers, .lp .re-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp .re-covers { row-gap: var(--space-6); }
