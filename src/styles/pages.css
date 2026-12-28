@@ -73,7 +73,7 @@
 .lp .so-panel h3 { font-size: 2.25rem; }
 .so-panel p { color: var(--stage-muted); font-size: 1.25rem; margin-top: var(--space-3); max-width: 40ch; }
 .lp .so-benefits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-7); text-align: center; }
-.so-benefits li { padding: var(--space-7) var(--space-5); border: 1px solid var(--rule); border-bottom: 5px solid var(--brand); }
+.so-benefits li { padding: var(--space-7) var(--space-5); border: 1px solid var(--rule); }
 .so-benefits span { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto var(--space-5); background: var(--subtle); color: var(--brand); }
 .lp .so-benefits li p { color: var(--ink-muted); margin-top: var(--space-2); }
 
@@ -95,8 +95,8 @@
 .re-hero p { color: var(--ink); font-size: 1.15rem; max-width: 52ch; margin-top: var(--space-4); }
 .lp .re-covers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--space-6); margin-top: var(--space-7); }
 .re-covers li { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; }
-.re-cover { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-6); min-height: 320px; padding: var(--space-5); background: var(--stage); color: var(--stage-ink); border: 1px solid var(--stage); border-bottom: 6px solid var(--ink); transition: transform 0.2s; }
-.re-covers li:nth-child(even) .re-cover { background: var(--canvas); color: var(--brand); border-color: var(--rule); border-bottom-color: var(--ink); }
+.re-cover { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-6); min-height: 320px; padding: var(--space-5); background: var(--stage); color: var(--stage-ink); border: 1px solid var(--stage); transition: transform 0.2s; }
+.re-covers li:nth-child(even) .re-cover { background: var(--canvas); color: var(--brand); border-color: var(--rule); }
 .lp .re-cover h3 { color: inherit; font-size: clamp(1.25rem, 0.9rem + 0.8vw, 1.55rem); }
 .re-covers li:hover .re-cover { transform: translateY(-6px); }
 .lp .re-covers li p { color: var(--ink); padding-top: var(--space-4); }
@@ -139,7 +139,7 @@
 .ab-pillars svg { width: 20px; height: 20px; }
 .ab-pillars p { color: var(--ink-muted); }
 .ab-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); max-width: var(--max-width); margin-inline: auto; padding: var(--space-8) var(--gutter); }
-.ab-split article { padding: var(--space-6); border: 1px solid var(--rule); border-top: 4px solid var(--brand); border-radius: var(--radius-panel); }
+.ab-split article { padding: var(--space-6); border: 1px solid var(--rule); border-radius: var(--radius-panel); }
 .ab-split svg { width: 28px; height: 28px; color: var(--brand); margin-bottom: var(--space-3); }
 .lp .ab-split h2 { font-size: 1.35rem; }
 .ab-split p { color: var(--ink-muted); margin-top: var(--space-3); }
@@ -164,7 +164,7 @@
   .lp .pr-band ul { grid-template-columns: minmax(0, 1fr); }
   .so-panel { flex-direction: column; align-items: flex-start; }
 }
-.so-panel[hidden], .ab-quote blockquote[hidden] { display: none; }
+.so-panel[hidden] { display: none; }
 
 /* One background from the header through the impact block, so there is no seam. */
 .ab-stage { position: relative; background: #0F2A63; }
@@ -174,7 +174,6 @@
 .ab-stage .ab-wave { margin-top: var(--space-4); }
 .ab-stage > section { background: transparent; padding-top: var(--space-5); }
 .ab-stage > section > div[aria-hidden] { display: none; }
-.lp .ab-stage blockquote { margin-top: var(--space-4); }
 
 /* Contact: two cards over layered curves */
 .arch-head { text-align: center; padding-top: var(--space-8); }

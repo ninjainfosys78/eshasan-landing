@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useLanguageStore } from "@/store/Language-store";
 import { translations } from "@/i18n/translations";
 
 export default function Testimonials() {
-  const [index, setIndex] = useState(0);
   const { language } = useLanguageStore();
   const t = translations[language].testimonials;
 
@@ -16,27 +15,6 @@ export default function Testimonials() {
     { value: t.stats.uptime.value, label: t.stats.uptime.label },
     { value: t.stats.countries.value, label: t.stats.countries.label },
   ];
-
-  const testimonialsData = [
-    {
-      name: t.testimonials.sarah.name,
-      title: t.testimonials.sarah.title,
-      quote: t.testimonials.sarah.quote,
-    },
-    {
-      name: t.testimonials.priya.name,
-      title: t.testimonials.priya.title,
-      quote: t.testimonials.priya.quote,
-    },
-    {
-      name: t.testimonials.ahmed.name,
-      title: t.testimonials.ahmed.title,
-      quote: t.testimonials.ahmed.quote,
-    },
-  ];
-
-  const count = testimonialsData.length;
-  const intervalRef = useRef<number | null>(null);
 
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -73,17 +51,6 @@ export default function Testimonials() {
     };
   }, []);
 
-  useEffect(() => {
-    intervalRef.current = window.setInterval(() => {
-      setIndex((i) => (i + 1) % count);
-    }, 6000);
-    return () => {
-      if (intervalRef.current) window.clearInterval(intervalRef.current);
-    };
-  }, [count]);
-
-  const activeTestimonial = testimonialsData[index];
-
   return (
     <section
       aria-label="Prove impact at scale"
@@ -112,7 +79,7 @@ export default function Testimonials() {
           {t.subtitle}
         </p>
 
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-6 text-center max-[700px]:mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-6 text-center">
           {stats.map(({ value, label }) => (
             <div key={label} className="min-w-[140px] flex-1 px-2">
               <div className="text-[28px] font-extrabold leading-none tracking-tight text-white">
@@ -123,31 +90,6 @@ export default function Testimonials() {
               </div>
             </div>
           ))}
-        </div>
-
-        <div className="relative mx-auto w-full max-w-[900px] max-[700px]:mb-4">
-          <div
-            className="relative rounded-none border-[1.5px] border-white/[0.12] bg-white/[0.04] px-5 py-6 sm:px-6 md:px-8"
-          >
-            <div className="flex w-full items-start gap-5">
-              <div className="flex-shrink-0 pt-1">
-                <div className="h-14 w-14 rounded-full bg-[#3B5AD6]" />
-              </div>
-
-              <div className="flex min-h-0 flex-1 flex-col">
-                <div className="text-[17px] font-bold leading-tight text-white">
-                  {activeTestimonial.name}
-                </div>
-                <div className="mt-1 text-[13px] leading-snug text-white/70">
-                  {activeTestimonial.title}
-                </div>
-
-                <blockquote className="mt-4 text-[14px] leading-relaxed text-white/90">
-                  "{activeTestimonial.quote}"
-                </blockquote>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
