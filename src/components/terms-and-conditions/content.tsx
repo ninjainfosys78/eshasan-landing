@@ -238,7 +238,7 @@ export default function TermsContent() {
                   <div className="flex items-start gap-3">
                     <span className="font-semibold text-[15px] text-[#111827] min-w-[80px]">{t.sections.contactInformation.phone}</span>
                     <a 
-                      href="tel:+9779858042433" 
+                      href="tel:+9779851343348" 
                       className="text-[15px] text-[#003893] hover:text-[#002870] hover:underline focus:outline-2 focus:outline-[#003893]"
                       aria-label={`Call us at ${t.sections.contactInformation.phoneValue}`}
                     >

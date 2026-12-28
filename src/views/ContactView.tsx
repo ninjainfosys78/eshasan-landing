@@ -12,7 +12,7 @@ export default function ContactView() {
   const rows = [
     { icon: MapPin, label: info.address.label, value: info.address.value },
     { icon: Mail, label: info.email.label, value: info.email.value, href: `mailto:${info.email.value}` },
-    { icon: Phone, label: info.phone.label, value: info.phone.value, href: "tel:+977-9858042433" },
+    { icon: Phone, label: info.phone.label, value: info.phone.value, href: "tel:+9779851343348" },
     { icon: Clock, label: info.businessHours.label, value: info.businessHours.value },
   ];
 

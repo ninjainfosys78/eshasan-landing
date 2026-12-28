@@ -116,7 +116,7 @@ export const termsTranslations = {
         address: 'Address:',
         addressValue: 'Kathmandu, Nepal',
         phone: 'Phone:',
-        phoneValue: '+977-9858042433',
+        phoneValue: '+977 985-1343348, Hotline: 01-5971548',
       },
     },
     thankYou: {
@@ -243,7 +243,7 @@ export const termsTranslations = {
         address: 'ठेगाना:',
         addressValue: 'काठमाडौं, नेपाल',
         phone: 'फोन:',
-        phoneValue: '+977-9858042433',
+        phoneValue: '+९७७ ९८५-१३४३३४८, हटलाइन: ०१-५९७१५४८',
       },
     },
     thankYou: {

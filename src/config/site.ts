@@ -2,9 +2,9 @@ export const SITE_URL = 'https://eshasan.com';
 export const SITE_NAME = 'eShasan';
 
 export const CONTACT_EMAIL = 'info@ninjainfosys.com';
-export const CONTACT_PHONE_DISPLAY = '01-5922361';
-export const CONTACT_PHONE_TEL = 'tel:+97715922361';
-export const CONTACT_PHONE_JSONLD = '+977-1-5922361';
+export const CONTACT_PHONE_DISPLAY = '01-5971548';
+export const CONTACT_PHONE_TEL = 'tel:+97715971548';
+export const CONTACT_PHONE_JSONLD = '+977-1-5971548';
 export const LEGAL_ADDRESS_LINE = 'Baneshwor-10, Kathmandu, Nepal';
 export const PARENT_COMPANY_NAME = 'Ninja Infosys';
 export const PARENT_COMPANY_URL = 'https://ninjainfosys.com';

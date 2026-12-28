@@ -16,7 +16,7 @@ export const contactTranslations = {
       },
       phone: {
         label: 'Phone',
-        value: '+977-9851343348, +977-9858042433, +977-9858042647, 01-5922361',
+        value: '+977 985-1343348, Hotline: 01-5971548',
       },
       businessHours: {
         label: 'Business Hours',
@@ -104,7 +104,7 @@ export const contactTranslations = {
       },
       phone: {
         label: 'फोन',
-        value: '+९७७-९८५१३४३३४८, +९७७-९८५८०४२४३३, +९७७-९८५८०४२६४७, ०१-५९२२३६१',
+        value: '+९७७ ९८५-१३४३३४८, हटलाइन: ०१-५९७१५४८',
       },
       businessHours: {
         label: 'व्यापार समय',
